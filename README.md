@@ -16,21 +16,18 @@ Entre na pasta:
 ```bash
 cd projeto-dev4u
 ```
----
 
 # Instalar dependências
 
 ```bash
 npm install
 ```
----
 
 # Rodar o aplicativo
 
 ```bash
 npm start
 ```
----
 
 # Gerar o executável 
 
@@ -42,3 +39,25 @@ O instalador estará na pasta:
 /dist
 ```
 
+# Personalização
+
+Você pode modificar livremente:
+- Interface (`style.css`);
+- Estrutura (`index.html`);
+- Funcionalidades (`renderer.js`);
+- Bando de dados (`database.js`);
+- Sistem electron (`main.js`).
+
+# Sistema de atualização
+
+O app utiliza o GitHub Releases.
+Arquivos necessários:
+```txt
+latest.yml
+nome.do.app-Setup-x.x.x.exe
+nome.do.app-Setup-x.x.x.exe.blockmap
+```
+
+# Compatibilidade
+
+O sistema atual foi atualizado para ser compatível com o Windows 7+, então não se preocupe.
