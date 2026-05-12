@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ponto do Gesso</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+
+<body>
+  <div id="loadingScreen" class="loading-screen show">
+    <div class="loading-card">
+      <div class="loading-logo">PG</div>
+      <h1>Bem-vindo(a) de volta!</h1>
+      <p id="loadingMessage">Carregando...</p>
+      <div class="loading-bar"><span id="loadingProgress"></span></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="https://i.imgur.com/Q67cbVP.png" alt="Ponto do Gesso" class="brand-logo">
+    </div>
+
+    <nav class="menu">
+      <button class="menu-item active" data-section="home">
+        <i class="ph-bold ph-house-simple"></i>
+        <span>Home</span>
+      </button>
+
+      <button class="menu-item" data-section="venda">
+        <i class="ph-bold ph-receipt"></i>
+        <span>Venda</span>
+      </button>
+
+      <button class="menu-item" data-section="orcamento">
+        <i class="ph-bold ph-file-text"></i>
+        <span>Orçamento</span>
+      </button>
+
+      <button class="menu-item" data-section="clientes">
+        <i class="ph-bold ph-users"></i>
+        <span>Clientes</span>
+      </button>
+
+      <button class="menu-item" data-section="produtos">
+        <i class="ph-bold ph-package"></i>
+        <span>Produtos</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>Desenvolvido por</span>
+      <img src="https://i.imgur.com/BUk2OjD_d.webp?maxwidth=760&fidelity=grand" alt="Dev4U">
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Ponto do Gesso</p>
+        <h2 id="tituloPagina">Home</h2>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn icon-btn" id="btnConfiguracoes" title="Configurações">
+          <i class="ph-bold ph-gear-six"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MODAL CONFIGURAÇÕES -->
+    <div class="config-overlay" id="configOverlay">
+      <div class="config-modal config-modal-clean">
+        <div class="config-modal-header clean-config-head">
+          <div>
+            <p class="eyebrow">Central do sistema</p>
+            <h3><i class="ph-bold ph-gear-six"></i> Configurações</h3>
+          </div>
+          <button class="btn icon-btn" id="btnFecharConfig"><i class="ph-bold ph-x"></i></button>
+        </div>
+
+        <div class="config-clean-grid">
+          <section class="config-clean-card">
+            <div class="config-card-icon"><i class="ph-bold ph-palette"></i></div>
+            <div>
+              <h4>Aparência</h4>
+              <p>Escolha o tema visual do sistema.</p>
+            </div>
+            <div class="theme-pill-row">
+              <button type="button" class="theme-pill active" data-theme-option="light">Claro</button>
+              <button type="button" class="theme-pill" data-theme-option="dark">Escuro</button>
+            </div>
+          </section>
+
+          <section class="config-clean-card">
+            <div class="config-card-icon"><i class="ph-bold ph-bell-ringing"></i></div>
+            <div>
+              <h4>Confirmações</h4>
+              <p>Controle os avisos visuais depois das ações.</p>
+            </div>
+            <div class="settings-list compact-settings">
+              <label class="check-row"><input type="checkbox" id="configConfirmarVenda" checked> Confirmar venda</label>
+              <label class="check-row"><input type="checkbox" id="configModalCliente" checked> Avisar cadastro de cliente</label>
+              <label class="check-row"><input type="checkbox" id="configModalProduto" checked> Avisar cadastro de produto</label>
+            </div>
+          </section>
+
+          <section class="config-clean-card">
+            <div class="config-card-icon"><i class="ph-bold ph-download-simple"></i></div>
+            <div>
+              <h4>Atualizações</h4>
+              <p id="versaoAtualLabel">Versão atual: carregando...</p>
+            </div>
+            <div class="update-button-wrap">
+              <button class="btn primary full-action update-progress-button" id="btnVerificarUpdate" type="button">
+                <span class="update-btn-fill" id="updateBtnFill"></span>
+                <span class="update-btn-text" id="updateBtnText">
+                  <i class="ph-bold ph-arrow-clockwise"></i> Verificar
+                </span>
+              </button>
+              <span class="update-small-status" id="updateSmallStatus"></span>
+            </div>
+            <div id="updateStatusBox" class="update-status-box clean-update" style="display:none">
+              <span id="updateStatusMsg">Verificando...</span>
+              <div class="update-progress-bar"><div class="update-progress-fill" id="updateProgressFill"></div></div>
+              <small id="updateProgressPct">0%</small>
+            </div>
+          </section>
+
+          <section class="config-clean-card danger-zone-card">
+            <div class="config-card-icon danger-icon"><i class="ph-bold ph-trash"></i></div>
+            <div>
+              <h4>Apagar todos os dados</h4>
+              <p>Limpa clientes, produtos e vendas do banco local. Essa ação não pode ser desfeita.</p>
+            </div>
+            <button class="btn danger-btn full-action" id="btnApagarTodosDados">
+              Apagar banco de dados
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="page active">
+      <div class="cards-grid">
+        <article class="card">
+          <span>Vendas de hoje</span>
+          <strong id="homeVendasHoje">R$ 0,00</strong>
+          <small>Somatório do dia</small>
+        </article>
+        <article class="card">
+          <span>Vendas da semana</span>
+          <strong id="homeVendasSemana">R$ 0,00</strong>
+          <small>Últimos 7 dias</small>
+        </article>
+        <article class="card">
+          <span>Vendas do mês</span>
+          <strong id="homeVendasMes">R$ 0,00</strong>
+          <small>Mês atual</small>
+        </article>
+        <article class="card danger-card">
+          <span>Total pendente</span>
+          <strong id="homeTotalPendente">R$ 0,00</strong>
+          <small>Apenas clientes cadastrados</small>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel large">
+          <div class="panel-header">
+            <div>
+              <h3>Últimas vendas</h3>
+              <span>Movimentações recentes</span>
+            </div>
+          </div>
+          <div id="homeUltimasVendas" class="table-placeholder">Nenhuma venda registrada.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Resumo rápido</h3>
+              <span>Recebimentos registrados</span>
+            </div>
+          </div>
+          <div id="homeResumoRecebimentos" class="mini-list">Nenhum dado carregado.</div>
+          <div id="homeAlertasDividas" class="old-debt-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== VENDA ===== -->
+    <section id="venda" class="page venda-page-clean">
+      <div class="venda-clean-shell">
+        <section class="panel venda-clean-form">
+          <div class="clean-page-title">
+            <div>
+              <p class="eyebrow">Venda rápida</p>
+              <h3>Registrar venda</h3>
+              <span>Preencha somente o essencial. O sistema calcula o resto.</span>
+            </div>
+          </div>
+
+          <form id="formVenda" class="venda-simple-form">
+
+            <!-- Cliente -->
+            <div class="venda-section-card" id="vendaClienteCard">
+              <h4><i class="ph-bold ph-user"></i> Cliente</h4>
+              <div class="form-grid">
+                <label>
+                  Tipo de cliente
+                  <select id="vendaTipoCliente">
+                    <option value="avulso">Cliente avulso</option>
+                    <option value="cadastrado">Cliente cadastrado</option>
+                  </select>
+                </label>
+                <label id="vendaClienteLabel">
+                  Nome do cliente
+                  <input type="text" id="vendaCliente" list="clientesAuto" placeholder="Digite ou selecione o cliente">
+                  <datalist id="clientesAuto"></datalist>
+                </label>
+              </div>
+              <p class="avulso-info-hint" id="avulsoHint" style="display:none">
+                <i class="ph-bold ph-info"></i> Venda avulsa — não precisa de nome. Aparecerá como <strong>Venda Avulsa</strong> no histórico. Pagamento deve ser à vista.
+              </p>
+            </div>
+
+            <!-- Itens -->
+            <div class="venda-section-card">
+              <div class="itens-header clean-itens-head">
+                <h4><i class="ph-bold ph-package"></i> Itens</h4>
+                <button type="button" class="mini-btn" id="btnAdicionarItem"><i class="ph-bold ph-plus"></i> Adicionar</button>
+              </div>
+              <div id="itensVenda" class="itens-clean-list"></div>
+            </div>
+
+            <!-- Pagamento -->
+            <div class="venda-section-card">
+              <h4><i class="ph-bold ph-currency-circle-dollar"></i> Pagamento</h4>
+              <div class="form-grid">
+                <label>Tipo de desconto<select id="vendaTipoDesconto"><option value="valor">Valor fixo</option><option value="percentual">Percentual</option></select></label>
+                <label>Desconto<input type="number" id="vendaDesconto" step="0.01" value="0"></label>
+                <label>Frete<input type="number" id="vendaFrete" step="0.01" value="0" min="0" placeholder="0,00"></label>
+                <label>Pagamento<select id="vendaPagamento"><option value="dinheiro">Dinheiro</option><option value="cartao">Cartão</option><option value="pix">Pix</option><option value="pendente">Pendente / Fiado</option></select></label>
+                <label>Recebimento<select id="vendaRecebimento"><option value="banco_loja">Banco da loja</option><option value="cnpj">CNPJ</option><option value="nao_pago">Não pago</option></select></label>
+                <label>Valor pago agora<input type="number" id="vendaValorPago" step="0.01" value="0"></label>
+                <label class="full">Observações<textarea id="vendaObservacoes" placeholder="Opcional"></textarea></label>
+              </div>
+            </div>
+
+            <div class="form-actions venda-actions-clean">
+              <button type="button" class="btn secondary" id="btnLimparVenda">Limpar</button>
+              <button type="submit" class="btn primary">Salvar venda</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="venda-side-panel">
+          <section class="panel total-box-clean">
+            <span>Resumo da venda</span>
+            <div><small>Produtos</small><strong id="vendaSubtotal">R$ 0,00</strong></div>
+            <div><small>Frete</small><strong id="vendaFreteResumo">R$ 0,00</strong></div>
+            <div><small>Valor total</small><strong id="vendaValorTotalBruto">R$ 0,00</strong></div>
+            <div><small>Desconto</small><strong id="vendaDescontoResumo">R$ 0,00</strong></div>
+            <div class="total-destaque"><small>Final com desconto</small><strong id="vendaTotal">R$ 0,00</strong></div>
+            <div><small>Pendente</small><strong id="vendaPendente">R$ 0,00</strong></div>
+          </section>
+
+          <section class="panel vendas-history-clean">
+            <div class="panel-header clean-no-border">
+              <div>
+                <h3>Histórico</h3>
+                <span>Últimas vendas registradas</span>
+              </div>
+            </div>
+
+            <!-- Abas do histórico -->
+            <div class="hist-tabs">
+              <button type="button" class="hist-tab active" data-hist-tab="vendas">Vendas</button>
+              <button type="button" class="hist-tab" data-hist-tab="pagamentos">Pagamentos</button>
+            </div>
+
+            <!-- Filtro de data -->
+            <div class="toolbar hist-toolbar">
+              <input type="text" id="buscaVendas" placeholder="Buscar por cliente, produto...">
+              <input type="date" id="filtroDataVendas" title="Filtrar por dia">
+            </div>
+
+            <div id="listaVendas" class="vendas-list-clean">Nenhuma venda registrada.</div>
+            <div id="listaPagamentos" class="vendas-list-clean" style="display:none">Nenhum pagamento registrado.</div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== ORÇAMENTO ===== -->
+    <section id="orcamento" class="page venda-page-clean">
+      <div class="venda-clean-shell">
+        <section class="panel venda-clean-form">
+          <div class="clean-page-title">
+            <div>
+              <p class="eyebrow">Simulação de venda</p>
+              <h3>Novo orçamento</h3>
+              <span>Monte o orçamento e gere o PDF para enviar ao cliente.</span>
+            </div>
+          </div>
+
+          <form id="formOrcamento" class="venda-simple-form">
+
+            <!-- Destinatário -->
+            <div class="venda-section-card">
+              <h4><i class="ph-bold ph-user-circle"></i> Destinatário</h4>
+              <div class="form-grid">
+                <label class="full">
+                  Nome do destinatário (opcional)
+                  <input type="text" id="orcNome" placeholder="Ex: João Silva, Construtora ABC...">
+                </label>
+                <label class="full">
+                  Endereço de entrega (opcional)
+                  <input type="text" id="orcEndereco" placeholder="Rua, número, bairro, cidade...">
+                </label>
+                <label>
+                  Validade do orçamento
+                  <input type="date" id="orcValidade">
+                </label>
+              </div>
+            </div>
+
+            <!-- Itens -->
+            <div class="venda-section-card">
+              <div class="itens-header clean-itens-head">
+                <h4><i class="ph-bold ph-package"></i> Itens</h4>
+                <button type="button" class="mini-btn" id="btnAdicionarItemOrc"><i class="ph-bold ph-plus"></i> Adicionar</button>
+              </div>
+              <div id="itensOrcamento" class="itens-clean-list"></div>
+            </div>
+
+            <!-- Condições -->
+            <div class="venda-section-card">
+              <h4><i class="ph-bold ph-currency-circle-dollar"></i> Condições</h4>
+              <div class="form-grid">
+                <label>Tipo de desconto<select id="orcTipoDesconto"><option value="valor">Valor fixo</option><option value="percentual">Percentual</option></select></label>
+                <label>Desconto<input type="number" id="orcDesconto" step="0.01" value="0"></label>
+                <label>Frete<input type="number" id="orcFrete" step="0.01" value="0" min="0" placeholder="0,00"></label>
+                <label class="full">Observações / Condições de pagamento<textarea id="orcObservacoes" placeholder="Ex: Pagamento à vista com 5% de desconto. Entrega em 3 dias úteis..."></textarea></label>
+              </div>
+            </div>
+
+            <div class="form-actions venda-actions-clean">
+              <button type="button" class="btn secondary" id="btnLimparOrcamento">Limpar</button>
+              <button type="button" class="btn secondary" id="btnSalvarOrcamento"><i class="ph-bold ph-floppy-disk"></i> Salvar</button>
+              <button type="submit" class="btn primary"><i class="ph-bold ph-file-pdf"></i> Gerar PDF</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="venda-side-panel">
+          <section class="panel total-box-clean">
+            <span>Resumo do orçamento</span>
+            <div><small>Produtos</small><strong id="orcSubtotal">R$ 0,00</strong></div>
+            <div><small>Frete</small><strong id="orcFreteResumo">R$ 0,00</strong></div>
+            <div><small>Valor total</small><strong id="orcValorTotalBruto">R$ 0,00</strong></div>
+            <div><small>Desconto</small><strong id="orcDescontoResumo">R$ 0,00</strong></div>
+            <div class="total-destaque"><small>Total final</small><strong id="orcTotal">R$ 0,00</strong></div>
+          </section>
+
+          <section class="panel vendas-history-clean">
+            <div class="panel-header clean-no-border">
+              <div>
+                <h3>Orçamentos salvos</h3>
+                <span>Histórico de orçamentos</span>
+              </div>
+            </div>
+            <div id="listaOrcamentos" class="vendas-list-clean">Nenhum orçamento salvo.</div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== CLIENTES ===== -->
+    <section id="clientes" class="page clientes-v14-page">
+      <div class="clientes-v14-shell">
+        <aside class="clientes-v14-menu">
+          <div class="clean-page-title compact-title">
+            <p class="eyebrow">Clientes</p>
+            <h3>Central de clientes</h3>
+          </div>
+          <button type="button" class="cliente-v14-tab active" data-clientes-view="cadastro"><i class="ph-bold ph-user-plus"></i><span>Cadastrar</span></button>
+          <button type="button" class="cliente-v14-tab" data-clientes-view="lista"><i class="ph-bold ph-address-book"></i><span>Cadastrados</span></button>
+          <button type="button" class="cliente-v14-tab" data-clientes-view="inventario"><i class="ph-bold ph-archive-box"></i><span>Inventário</span></button>
+        </aside>
+
+        <section class="clientes-v14-content">
+          <div class="cliente-v14-view active" data-clientes-panel="cadastro">
+            <section class="panel cadastro-clean-panel">
+              <div class="panel-header clean-no-border">
+                <div>
+                  <h3 id="formClienteTitulo">Novo cliente</h3>
+                  <span>Cadastro rápido e direto.</span>
+                </div>
+              </div>
+              <form id="formCliente" class="form-grid single cliente-v14-form">
+                <input type="hidden" id="clienteEditandoId">
+                <label>Nome obrigatório<input type="text" id="clienteNome" required placeholder="Nome do cliente"></label>
+                <label>Telefone<input type="text" id="clienteTelefone" inputmode="numeric" placeholder="(00) 00000-0000"></label>
+                <label>Observações<textarea id="clienteObservacoes" placeholder="Opcional"></textarea></label>
+                <div class="full form-actions">
+                  <button type="button" class="btn secondary" id="btnCancelarEdicaoCliente" style="display:none">Cancelar</button>
+                  <button type="submit" class="btn primary" id="btnSubmitCliente">Cadastrar cliente</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="cliente-v14-view" data-clientes-panel="lista">
+            <section class="panel lista-clientes-clean-panel">
+              <div class="panel-header clean-no-border">
+                <div>
+                  <h3>Clientes cadastrados</h3>
+                  <span>Selecione um cliente para abrir o inventário.</span>
+                </div>
+              </div>
+              <div class="toolbar"><input type="text" id="buscaClientes" placeholder="Buscar cliente por nome ou telefone..."></div>
+              <div id="listaClientes" class="clientes-list-cards">Nenhum cliente cadastrado.</div>
+            </section>
+          </div>
+
+          <div class="cliente-v14-view" data-clientes-panel="inventario">
+            <section class="panel cliente-inventario-v14">
+              <header class="cliente-profile-clean-head">
+                <div class="cliente-avatar" id="perfilClienteAvatar">PG</div>
+                <div class="cliente-clean-title">
+                  <span>Inventário do cliente</span>
+                  <h3 id="perfilClienteNome">Selecione um cliente</h3>
+                  <p id="perfilClienteTelefone">Abra a lista de cadastrados para escolher.</p>
+                </div>
+                <div class="cliente-clean-actions">
+                  <button class="btn whatsapp" id="btnWhatsappCliente" type="button" disabled><i class="ph-bold ph-whatsapp-logo"></i> WhatsApp</button>
+                  <button class="btn warning-btn" id="btnCobrarWhatsappCliente" type="button" disabled><i class="ph-bold ph-chat-circle-text"></i> Cobrar</button>
+                  <button class="btn success" id="btnQuitarDividaCliente" type="button" disabled><i class="ph-bold ph-check-circle"></i> Pagar dívida</button>
+                </div>
+              </header>
+
+              <div id="alertaDividaAntigaPerfil" class="old-debt-alert clean-alert" style="display:none"></div>
+
+              <div class="cliente-clean-summary">
+                <article><span>Comprado</span><strong id="perfilTotalComprado">R$ 0,00</strong></article>
+                <article><span>Pago</span><strong id="perfilTotalPago">R$ 0,00</strong></article>
+                <article class="danger-summary"><span>Devendo</span><strong id="perfilTotalDevendo">R$ 0,00</strong></article>
+                <article><span>Status</span><strong id="perfilStatus">-</strong></article>
+              </div>
+
+              <div class="inventario-split-clean">
+                <div>
+                  <div class="clean-section-title"><div><h4>Compras e dívidas</h4><span>Histórico financeiro do cliente.</span></div></div>
+                  <div id="perfilInventario" class="cliente-clean-inventory">Selecione um cliente para ver o inventário.</div>
+                </div>
+                <div>
+                  <div class="clean-section-title">
+                    <div><h4>Anotações</h4><span>Informações internas.</span></div>
+                    <button class="btn secondary" id="btnSalvarAnotacoesCliente">Salvar</button>
+                  </div>
+                  <textarea id="perfilAnotacoes" class="cliente-clean-notes" placeholder="Escreva anotações importantes sobre este cliente..."></textarea>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== PRODUTOS ===== -->
+    <section id="produtos" class="page">
+      <div class="content-grid produtos-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 id="formProdutoTitulo">Novo produto</h3>
+              <span>Produto com preço padrão</span>
+            </div>
+          </div>
+
+          <form id="formProduto" class="form-grid single">
+            <input type="hidden" id="produtoEditandoId">
+            <label>
+              Produto
+              <input type="text" id="produtoNome" required placeholder="Nome do produto">
+            </label>
+            <label>
+              Valor padrão
+              <input type="number" id="produtoValor" step="0.01" required placeholder="0,00">
+            </label>
+            <label>
+              Status
+              <select id="produtoStatus">
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+              </select>
+            </label>
+            <div class="full form-actions">
+              <button type="button" class="btn secondary" id="btnCancelarEdicaoProduto" style="display:none">Cancelar</button>
+              <button type="submit" class="btn primary" id="btnSubmitProduto">Salvar produto</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel large">
+          <div class="panel-header">
+            <div>
+              <h3>Produtos cadastrados</h3>
+              <span>Lista de preços</span>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="buscaProdutos" placeholder="Buscar produto...">
+          </div>
+          <div id="listaProdutos" class="table-placeholder">Nenhum produto cadastrado.</div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

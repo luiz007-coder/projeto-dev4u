@@ -1,0 +1,67 @@
+{
+  "name": "loja-dashboard-dev4u",
+  "version": "1.5.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.pontodogesso.dashboard",
+    "productName": "Ponto do Gesso",
+    "directories": {
+      "output": "dist"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "luiz007-coder",
+      "repo": "projeto-dev4u"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "main.js",
+      "preload.js",
+      "database.js",
+      "package.json",
+      "icon.ico",
+      "!dist{,/**}",
+      "!release{,/**}",
+      "!build{,/**}",
+      "!*.map",
+      "!*.log",
+      "!README*",
+      "!node_modules/.cache{,/**}",
+      "!node_modules/**/*.md",
+      "!node_modules/**/*.map",
+      "!node_modules/**/test{,/**}",
+      "!node_modules/**/tests{,/**}",
+      "!node_modules/**/example{,/**}",
+      "!node_modules/**/examples{,/**}"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "artifactName": "Ponto.do.Gesso-Setup-${version}.${ext}"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "electron-updater": "^6.1.8"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^24.13.3"
+  }
+}
